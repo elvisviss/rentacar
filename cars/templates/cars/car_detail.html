@@ -2,23 +2,112 @@
 
 {% block title %}{{ car }} - Podrobnosti vozila{% endblock %}
 
-{% block content %}
-<div class="car-detail">
-    <h1>{{ car.brand }} {{ car.model }}</h1>
+{% block extra_css %}
+<style>
+    .detail-card {
+        background: var(--surface, #ffffff);
+        border: 1px solid var(--border, #e2e8f0);
+        border-radius: var(--radius, 10px);
+        padding: 2rem;
+        box-shadow: var(--shadow, 0 4px 14px rgba(15, 23, 42, 0.06));
+        max-width: 720px;
+    }
 
-    <ul>
-        <li><strong>Letnik:</strong> {{ car.year }}</li>
-        <li><strong>Registrska številka:</strong> {{ car.license_plate }}</li>
-        <li><strong>Gorivo:</strong> {{ car.fuel_type }}</li>
-        <li><strong>Menjalnik:</strong> {{ car.transmission }}</li>
-        <li><strong>Cena na dan:</strong> {{ car.price_per_day }} €</li>
-        <li><strong>Na voljo:</strong> {% if car.is_available %}Da{% else %}Ne{% endif %}</li>
+    .back-link {
+        display: inline-block;
+        margin-bottom: 1.25rem;
+        color: var(--primary, #2563eb);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .detail-title {
+        font-size: 1.9rem;
+        color: var(--text, #0f172a);
+        margin-bottom: 1.25rem;
+    }
+
+    .detail-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+    }
+
+    .detail-list li {
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: var(--muted, #64748b);
+    }
+
+    .detail-value {
+        font-weight: 500;
+        color: var(--text, #0f172a);
+        text-align: right;
+    }
+
+    .detail-description {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border, #e2e8f0);
+    }
+
+    .detail-description p {
+        margin-top: 0.4rem;
+        color: var(--text, #0f172a);
+        white-space: pre-line;
+    }
+
+    .missing {
+        color: #94a3b8;
+        font-style: italic;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detail-card">
+    <a href="{% url 'cars:car_list' %}" class="back-link">&larr; Nazaj na seznam vozil</a>
+
+    <h1 class="detail-title">{{ car }}</h1>
+
+    <ul class="detail-list">
+        <li>
+            <span class="detail-label">Znamka</span>
+            <span class="detail-value">{{ car.brand }}</span>
+        </li>
+        <li>
+            <span class="detail-label">Model</span>
+            <span class="detail-value">{{ car.model }}</span>
+        </li>
+        <li>
+            <span class="detail-label">Cena na dan</span>
+            <span class="detail-value">{{ car.price_per_day }} €</span>
+        </li>
+        <li>
+            <span class="detail-label">Na voljo</span>
+            <span class="detail-value">{% if car.available %}Da{% else %}Ne{% endif %}</span>
+        </li>
     </ul>
 
-    {% if car.description %}
-        <p><strong>Opis:</strong> {{ car.description }}</p>
-    {% endif %}
-
-    <p><a href="/">&larr; Nazaj na seznam vozil</a></p>
+    <div class="detail-description">
+        <span class="detail-label">Opis</span>
+        {% if car.description %}
+            <p>{{ car.description }}</p>
+        {% else %}
+            <p class="missing">Ni opisa.</p>
+        {% endif %}
+    </div>
 </div>
 {% endblock %}
