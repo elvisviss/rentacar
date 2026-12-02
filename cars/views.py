@@ -1,3 +1,8 @@
 from django.shortcuts import render
 
-# Create your views here.
+from .models import Car
+
+
+def car_list(request):
+    cars = Car.objects.all()
+    return render(request, "cars/car_list.html", {"cars": cars})
