@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Najem vozil{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="/">Najem vozil</a>
+        <nav class="site-nav">
+            <a href="#">Vozila</a>
+            <a href="#">Moje rezervacije</a>
+            <a href="#">Prijava</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; Najem vozil</p>
+    </footer>
+</body>
+</html>
