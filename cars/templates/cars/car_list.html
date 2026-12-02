@@ -9,7 +9,9 @@
 
     <ul>
         {% for car in cars %}
-            <li>{{ car }}</li>
+            <li>
+                <a href="{% url 'cars:car_detail' car.pk %}">{{ car }}</a>
+            </li>
         {% empty %}
             <li>Ni vozil za prikaz.</li>
         {% endfor %}

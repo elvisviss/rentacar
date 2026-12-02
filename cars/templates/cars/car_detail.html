@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ car }} - Podrobnosti vozila{% endblock %}
+
+{% block content %}
+<div class="car-detail">
+    <h1>{{ car.brand }} {{ car.model }}</h1>
+
+    <ul>
+        <li><strong>Letnik:</strong> {{ car.year }}</li>
+        <li><strong>Registrska številka:</strong> {{ car.license_plate }}</li>
+        <li><strong>Gorivo:</strong> {{ car.fuel_type }}</li>
+        <li><strong>Menjalnik:</strong> {{ car.transmission }}</li>
+        <li><strong>Cena na dan:</strong> {{ car.price_per_day }} €</li>
+        <li><strong>Na voljo:</strong> {% if car.is_available %}Da{% else %}Ne{% endif %}</li>
+    </ul>
+
+    {% if car.description %}
+        <p><strong>Opis:</strong> {{ car.description }}</p>
+    {% endif %}
+
+    <p><a href="/">&larr; Nazaj na seznam vozil</a></p>
+</div>
+{% endblock %}
